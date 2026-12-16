@@ -13,10 +13,16 @@ EXCUSE = (
 )
 
 
+MAX_CHARS = 200
+
+
 def main() -> None:
+    line = EXCUSE.strip()
+    if not 1 <= len(line) <= MAX_CHARS or "\n" in line:
+        raise ValueError("entry must be one line of 1 to 200 characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(EXCUSE + "\n")
+        fh.write(line + "\n")
 
 
 if __name__ == "__main__":
